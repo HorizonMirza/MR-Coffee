@@ -1,10 +1,8 @@
 # MR Coffee
 
-Website kedai kopi untuk proyek Human–Computer Interaction. Pengunjung bisa melihat menu, menyaring produk, menyimpan keranjang, dan melihat arsip promo.
+Website CoffeeShop
 
-- [Demo website](https://horizonmirza.github.io/MR-Coffee/)
-- [Rilis](https://github.com/HorizonMirza/MR-Coffee/releases/latest)
-- [Package Docker](https://github.com/users/HorizonMirza/packages/container/package/mr-coffee)
+![Tampilan beranda MR Coffee](img/preview-beranda.jpg)
 
 **Stack** · HTML, CSS, JavaScript, Python, dan SQLite.
 
