@@ -1,0 +1,46 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare storefront
+        run: |
+          mkdir -p site/img
+          cp -R CSS HTML js site/
+          cp -R img/webp site/img/
+          cp img/mr-coffee-icon.png site/img/
+          sed -i 's/<body>/<body data-static-preview>/' site/HTML/*.html
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="id">
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=HTML/index.html">
+          <title>MR Coffee</title>
+          <a href="HTML/index.html">Buka MR Coffee</a>
+          </html>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish storefront
+        id: deployment
+        uses: actions/deploy-pages@v4

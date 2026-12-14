@@ -168,6 +168,7 @@ class CoffeeHandler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description="Jalankan pratinjau lokal MR Coffee.")
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--database", type=Path, default=ROOT / "data" / "mr-coffee.sqlite3")
     args = parser.parse_args()
@@ -175,8 +176,8 @@ def main():
     with sqlite3.connect(args.database) as database:
         database.executescript(SCHEMA)
     handler = partial(CoffeeHandler, database=args.database)
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-        print(f"MR Coffee tersedia di http://127.0.0.1:{args.port}/", flush=True)
+    with ThreadingHTTPServer((args.host, args.port), handler) as server:
+        print(f"MR Coffee tersedia di http://{args.host}:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -73,8 +73,9 @@ function submissionHandler(form, route, payloadFor, onSuccess, onPending = () =>
   });
 }
 
+const staticPreview = document.body.hasAttribute("data-static-preview");
 const contact = document.querySelector("[data-contact]");
-if (contact) {
+if (contact && !staticPreview) {
   submissionHandler(contact, "/api/contact", (fields) => fields, ({ reference }) => {
     setFeedback(contact.querySelector(".form-feedback"), "Pesan tercatat. Nomor referensi " + reference + ".");
   });
@@ -172,6 +173,7 @@ function setupCart(products) {
       <p class="empty-state cart-empty">Keranjangmu masih kosong. Pilih minuman atau camilan dari menu.</p>
       <ul class="cart-list" aria-label="Isi keranjang"></ul>
       <p class="cart-total" hidden><span>Total pesanan</span><strong></strong></p>
+      <p class="static-preview-note">Checkout tersedia saat MR Coffee dijalankan secara lokal.</p>
       <form class="checkout-form" method="post" hidden>
         <h3>Ambil di kedai</h3>
         <p class="checkout-explainer">Pesanan dicatat di situs ini. Simpan nomor referensi untuk pengambilan.</p>
@@ -219,7 +221,7 @@ function setupCart(products) {
     total.querySelector("strong").textContent = rupiah(items.reduce((sum, item) => sum + item.price * item.quantity, 0));
     total.hidden = items.length === 0;
     empty.hidden = items.length > 0 || !receipt.hidden;
-    checkout.hidden = items.length === 0;
+    checkout.hidden = staticPreview || items.length === 0;
     list.replaceChildren(...items.map(line));
     if (focusedId) {
       const row = list.querySelector('[data-id="' + focusedId + '"]');
@@ -246,6 +248,8 @@ function setupCart(products) {
     const id = Number(button.closest(".cart-line").dataset.id);
     cart.change(id, Number(button.dataset.change));
   });
+
+  if (staticPreview) return cart;
 
   submissionHandler(checkout, "/api/orders", (fields) => {
     const items = cart.contents().map(({ id, quantity }) => ({ id, quantity })).sort((a, b) => a.id - b.id);

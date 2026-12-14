@@ -1,0 +1,13 @@
+*
+!server.py
+!HTML/
+!HTML/*.html
+!CSS/
+!CSS/style.css
+!js/
+!js/*.js
+!js/catalog.json
+!img/
+!img/mr-coffee-icon.png
+!img/webp/
+!img/webp/*.webp

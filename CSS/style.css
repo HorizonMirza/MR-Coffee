@@ -38,6 +38,8 @@ button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .72; }
 :focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 4px; }
 [hidden] { display: none !important; }
+.static-preview-note, [data-static-preview] .contact-form { display: none; }
+[data-static-preview] .static-preview-note { display: block; }
 .shell { width: min(86%, 79rem); margin-inline: auto; }
 .section { padding-block: clamp(3rem, 6.5vw, 6rem); }
 .section.shell + .section.shell { padding-top: 0; }

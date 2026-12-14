@@ -1,0 +1,38 @@
+name: Publish Docker package
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and verify image
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(printf '%s' "$RELEASE_TAG" | sed 's/^v//')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          image="ghcr.io/horizonmirza/mr-coffee:$version"
+          docker build --label "org.opencontainers.image.version=$version" --tag "$image" .
+          docker run --detach --name mr-coffee-test --publish 127.0.0.1:8080:8080 \
+            --mount type=volume,src=mr-coffee-test-data,dst=/app/data "$image"
+          trap 'docker rm -f mr-coffee-test >/dev/null; docker volume rm mr-coffee-test-data >/dev/null' EXIT
+          curl --fail --silent --show-error --retry 8 --retry-connrefused http://127.0.0.1:8080/HTML/index.html --output /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:8080/js/catalog.json --output /dev/null
+          curl --fail --silent --show-error -H 'Content-Type: application/json' \
+            --data '{"requestId":"9eb4b020-4bbe-4d10-979f-f0061438d3df","name":"Rilis MR Coffee","email":"tester@example.test","items":[{"id":1,"quantity":1}]}' \
+            http://127.0.0.1:8080/api/orders --output /dev/null
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Publish to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"

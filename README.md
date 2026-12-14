@@ -1,11 +1,23 @@
 # MR Coffee
 
-Jalankan dengan Python 3.12 atau lebih baru.
+Website kedai kopi untuk proyek Human–Computer Interaction. Pengunjung bisa melihat menu, menyaring produk, menyimpan keranjang, dan melihat arsip promo.
 
-```powershell
+- [Demo website](https://horizonmirza.github.io/MR-Coffee/)
+- [Rilis](https://github.com/HorizonMirza/MR-Coffee/releases/latest)
+- [Package Docker](https://github.com/users/HorizonMirza/packages/container/package/mr-coffee)
+
+**Stack** · HTML, CSS, JavaScript, Python, dan SQLite.
+
+## Jalankan lokal
+
+Butuh Python 3.12 atau lebih baru.
+
+```sh
+git clone https://github.com/HorizonMirza/MR-Coffee.git
+cd MR-Coffee
 python server.py
 ```
 
-Buka [MR Coffee](http://127.0.0.1:8080/). Katalog dan materi Rewards dapat ditampilkan lewat server statis. Checkout dan formulir kontak memakai server Python yang menyimpan data ke `data/mr-coffee.sqlite3`. Data lokal tersebut dikecualikan dari Git. Checkout mencatat pesanan untuk diambil di kedai dan memberikan nomor referensi. Integrasi notifikasi, WhatsApp dan pembayaran belum dikonfigurasi. Promo bertanggal pada Rewards merupakan arsip desain lama.
+Buka [localhost:8080](http://127.0.0.1:8080/). Checkout dan formulir kontak tersedia di versi lokal. Data tersimpan di SQLite.
 
-Gunakan `python server.py --port 8081 --database path/to/test.sqlite3` untuk menjalankan pratinjau dengan basis data terpisah.
+Untuk Docker, gunakan `docker run --rm -p 127.0.0.1:8080:8080 -v mr-coffee-data:/app/data ghcr.io/horizonmirza/mr-coffee:1.0.0`.
