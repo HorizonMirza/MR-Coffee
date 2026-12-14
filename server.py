@@ -105,6 +105,7 @@ class CoffeeHandler(SimpleHTTPRequestHandler):
             or path == "/CSS/style.css" and target == ROOT / "CSS" / "style.css"
             or path in {"/js/app.js", "/js/script.js", "/js/catalog.json"}
             and target.parent == ROOT / "js"
+            or path == "/img/mr-coffee-icon.png" and target == ROOT / "img" / "mr-coffee-icon.png"
             or target.parent == ROOT / "img" / "webp" and target.suffix == ".webp"
         )
         if not allowed or not target.is_file():
