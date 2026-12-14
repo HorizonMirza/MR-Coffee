@@ -3,6 +3,12 @@ name: Publish Docker package
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release tag
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -13,9 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.release_tag }}
       - name: Build and verify image
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
         run: |
           version="$(printf '%s' "$RELEASE_TAG" | sed 's/^v//')"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
@@ -24,7 +32,11 @@ jobs:
           docker run --detach --name mr-coffee-test --publish 127.0.0.1:8080:8080 \
             --mount type=volume,src=mr-coffee-test-data,dst=/app/data "$image"
           trap 'docker rm -f mr-coffee-test >/dev/null; docker volume rm mr-coffee-test-data >/dev/null' EXIT
-          curl --fail --silent --show-error --retry 8 --retry-connrefused http://127.0.0.1:8080/HTML/index.html --output /dev/null
+          if ! curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 1 --max-time 4 \
+              http://127.0.0.1:8080/HTML/index.html --output /dev/null; then
+            docker logs mr-coffee-test
+            exit 1
+          fi
           curl --fail --silent --show-error http://127.0.0.1:8080/js/catalog.json --output /dev/null
           curl --fail --silent --show-error -H 'Content-Type: application/json' \
             --data '{"requestId":"9eb4b020-4bbe-4d10-979f-f0061438d3df","name":"Rilis MR Coffee","email":"tester@example.test","items":[{"id":1,"quantity":1}]}' \
