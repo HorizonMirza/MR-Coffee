@@ -1,147 +1,78 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MR Coffee</title>
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
-    <!-- Feather Icons -->
-    <script src="https://unpkg.com/feather-icons"></script>
-    <!-- my style -->
-    <link rel="stylesheet" href="../CSS/menu.css"/>
-    <!-- Alpine JS -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- App -->
-    <script src="../js/app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cari dan pesan kopi, minuman segar, dan camilan dari MR Coffee.">
+  <title>Menu | MR Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <script type="module" src="../js/script.js"></script>
 </head>
 <body>
-<!-- navbar start -->
-<nav class="navbar">
-    <a href="#" class="navbar-logo">MR<span>Coffee.</span></a>
-        <div class="navbar-nav">
-            <a href="index.html">Home</a>
-            <a href="#products">Menu</a>
-            <a href="rewards.html">Rewards</a>
-            <a href="aboutus.html">About Us</a>
-            <a href="index.html#contact">Contact Us</a>
-        </div>
-
-        <div class="navbar-extra" x-data>
-            <a href="#" id="search-button"><i data-feather="search"></i></a>
-            <a href="#" id="shopping-cart-button">
-                <i data-feather="shopping-cart"></i>
-                <span class="quantity-badge" x-show="$store.cart.quantity" x-text="$store.cart.quantity"></span>
-            </a>
-            <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
-        </div>
-        <!-- Search Form start -->
-        <div class="search-form">
-            <input type="search" id="search-box" placeholder="search here...">
-            <label for="search-box"><i data-feather="search"></i></label>
-        </div>
-        <!-- Search Form end -->
-
-        <!-- Shopping Cart Start -->
-    <div class="shopping-cart" x-data="cart">
-        <template x-for="(item, index) in $store.cart.items" x-keys="index">
-            <div class="cart-item">
-                <img :src="`../img/${item.img}`" :alt="item.name">
-                <div class="item-detail">
-                    <h3 x-text="item.name"></h3>
-                    <div class="item-price">
-                        <span x-text="rupiah(item.price)"></span> &times;
-                        <button id="remove" @click="$store.cart.remove(item.id)">&minus;</button>
-                        <span x-text="item.quantity"></span>
-                        <button id="add" @click="$store.cart.add(item)">&plus;</button> &equals;
-                        <span x-text="rupiah(item.total)"></span>
-                    </div>
-                </div>
-            </div>
-        </template>
-        <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem;">Cart Is Empty</h4>
-        <h4 x-show="$store.cart.items.length">Total: <span x-text="rupiah($store.cart.total)"></span></h4>
-
-        <div class="form-container" x-show="$store.cart.items.length">
-            <form action="" id="checkoutForm">
-                    <h5>Costumer Detail</h5>
-                    <label for="name">
-                        <span>Name</span>
-                        <input type="text" name="name" id="name">
-                    </label>
-                    <label for="email">
-                        <span>Email</span>
-                        <input type="email" name="email" id="email">
-                    </label>
-                    <label for="address">
-                        <span>Address</span>
-                        <input type="address" name="adsress" id="address">
-                    </label>
-                    <button class="checkout-button" type="submit" id="checkout-button" value="Checkout">Checkout</button>
-            </form>
-        </div>
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="MR Coffee, beranda">MR<span>Coffee.</span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="menu.html" aria-current="page">Menu</a>
+          <a href="rewards.html">Rewards</a>
+          <a href="aboutus.html">Tentang</a>
+          <a href="index.html#contact">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="icon-button" href="menu.html#menu-search" aria-label="Cari menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></a>
+        <button class="icon-button cart-trigger" type="button" aria-label="Buka keranjang" aria-haspopup="dialog" aria-controls="cart-dialog" data-cart-open>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="cart-count" data-cart-count hidden></span>
+        </button>
+        <button class="icon-button nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
     </div>
-<!-- Shopping Cart End -->
-</nav>
-<!-- navbar end -->
-
-
-<!-- Product Section Start -->
-<section class="products" id="products" x-data="products">
-    <h2><span>Our</span> Menu</h2>
-    <div class="row">
-        <template x-for="(item, index) in items" x-key="index">
-            <div class="product-card">
-            <div class="product-icons">
-                <a href="#" @click.prevent="$store.cart.add(item)">
-                    <img src="../img/white-shopping-cart.png" alt="shopping-cart">
-                </a>
-            </div>
-            <div class="product-image">
-                <img :src="`../img/${item.img}`" alt="item.name">
-            </div>
-            <div class="product-content">
-                <h3 x-text="item.name"></h3>
-                <div class="product-price"><span x-text="rupiah(item.price)"></span></div>
-            </div>
-            </div>
-        </template>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-intro">
+      <div class="shell">
+        <h1>Menu MR Coffee</h1>
+        <p>Pilih kopi, minuman segar, atau camilan untuk pesananmu.</p>
+      </div>
+    </section>
+    <section class="section shell menu-section" aria-label="Daftar menu">
+      <div class="menu-controls">
+        <label class="search-input" for="menu-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span class="visually-hidden">Cari produk</span>
+          <input type="search" id="menu-search" placeholder="Cari, misalnya Espresso" autocomplete="off">
+        </label>
+        <fieldset class="category-filters">
+          <legend class="visually-hidden">Kategori menu</legend>
+          <label><input type="radio" name="category" value="" checked><span>Semua</span></label>
+          <label><input type="radio" name="category" value="Kopi"><span>Kopi</span></label>
+          <label><input type="radio" name="category" value="Nonkopi"><span>Nonkopi</span></label>
+          <label><input type="radio" name="category" value="Makanan"><span>Makanan</span></label>
+        </fieldset>
+      </div>
+      <p class="menu-results" role="status" data-results></p>
+      <p class="empty-state" data-catalog-message role="status">Memuat menu…</p>
+      <div class="product-grid" data-products="all"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="index.html" aria-label="MR Coffee, beranda">MR<span>Coffee.</span></a>
+      <nav aria-label="Navigasi footer">
+          <a href="index.html">Beranda</a>
+          <a href="menu.html">Menu</a>
+          <a href="rewards.html">Rewards</a>
+          <a href="aboutus.html">Tentang</a>
+          <a href="index.html#contact">Kontak</a>
+      </nav>
+      <p>© 2025 MR Coffee · Muhammad Mirza</p>
     </div>
-</section>
-<!-- Product Section End -->
-
-
-<!-- Footer Start -->
-<footer>
-    <div class="socials">
-        <a href="#"><i data-feather="instagram"></i></a>
-        <a href="#"><i data-feather="twitter"></i></a>
-        <a href="#"><i data-feather="facebook"></i></a>
-    </div>
-
-    <div class="links">
-        <a href="index.html">Home</a>
-        <a href="#products">Menu</a>
-        <a href="rewards.html">Rewards</a>
-        <a href="aboutus.html">About Us</a>
-        <a href="index.html#contact">Contact Us</a>
-    </div>
-    
-    <div class="credit">
-        <p>Created by <a href="">Muhammad Mirza</a>. | &copy; 2025.</p>
-    </div>
-</footer>
-<!-- Footer End -->
-
-<!-- Feather Icons -->
-<script>
-    feather.replace();
-</script>
-
-
-<!-- Javascript -->
-<script src="../js/script.js"></script>
+  </footer>
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title"></dialog>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

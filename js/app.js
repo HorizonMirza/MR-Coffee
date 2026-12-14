@@ -1,79 +1,107 @@
-document.addEventListener('alpine:init', () => {
-    Alpine.data('products', () => ({
-        items: [
-            {id: 1, name: 'Espresso', img: 'menu1.png', price: 25000},
-            {id: 2, name: 'Frappe', img: 'menu2.png', price: 40000},
-            {id: 3, name: 'Brewed', img: 'menu3.png', price: 30000},
-            {id: 4, name: 'Bread', img: 'menu4.png', price: 20000},
-            {id: 5, name: 'Americano', img: 'menu5.png', price: 20000},
-            {id: 6, name: 'Cappuccino', img: 'menu6.png', price: 30000},
-            {id: 7, name: 'Frui Tea', img: 'menu7.png', price: 20000},
-            {id: 8, name: 'Smoothie', img: 'menu8.png', price: 45000},
-            {id: 9, name: 'Mojito', img: 'menu9.png', price: 15000},
-            {id: 10, name: 'Macchiato', img: 'menu10.png', price: 30000},
-            {id: 11, name: 'Fresh Milk', img: 'menu11.png', price: 10000},
-            {id: 12, name: 'Cocktail', img: 'menu12.png', price: 70000}
-        ],
+const storageKey = "mr-coffee.cart.v1";
+export const quantityLimit = 20;
 
-    }));
-        Alpine.store('cart', {
-            items: [],
-            total: 0,
-            quantity: 0,
-            add(newItem){
-                // Cek apakah ada barang yang sama
-                const cartItem = this.items.find((item) => item.id === newItem.id);
-                // Jika belum ada
-                if(!cartItem){
-                    this.items.push({...newItem, quantity: 1, total: newItem.price });
-                    this.quantity++;
-                    this.total += newItem.price;
-                }
-                else{
-                    // Jika barang sudah ada,barang beda/sama
-                    this.items = this.items.map((item) => {
-                        if(item.id !== newItem.id){
-                            return item;
-                        }
-                        else{
-                            item.quantity++;
-                            item.total = item.price * item.quantity;
-                            this.quantity++;
-                            this.total += item.price;
-                            return item;
-                        }
-                    })
-                }
-            },
-            remove(id){
-                const cartItem = this.items.find((item) => item.id === id);
-                if(cartItem.quantity > 1){
-                    this.items =this.items.map((item) => {
-                        if(item.id !== id){
-                            return item;
-                        } else{
-                            item.quantity--;
-                            item.total = item.price * item.quantity;
-                            this.quantity--;
-                            this.total -= item.price;
-                            return item;
-                        }
-                    })
-                }
-                else if(cartItem.quantity === 1){
-                    this.items = this.items.filter((item) => item.id !== id);
-                    this.quantity--;
-                    this.total -= cartItem.price;
-                }
-            }
-        })
-});
+export const rupiah = new Intl.NumberFormat("id-ID", {
+  style: "currency",
+  currency: "IDR",
+  maximumFractionDigits: 0,
+}).format;
 
-// konversi ke rupiah
-const rupiah = (number) => {
-    return new Intl.NumberFormat('id-ID', {
-        style: 'currency',
-        currency: 'IDR',
-        minimumFractionDigits: 0,
-    }).format(number);
+export async function loadCatalog() {
+  const response = await fetch(new URL("./catalog.json", import.meta.url));
+  if (!response.ok) throw new Error("Gagal memuat menu.");
+  return response.json();
+}
+
+export function createCart(products, onChange) {
+  const catalog = new Map(products.map((product) => [product.id, product]));
+  const parse = (value) => {
+    const quantities = new Map();
+    try {
+      const entries = JSON.parse(value ?? "[]");
+      for (const [id, quantity] of entries) {
+        if (catalog.has(id) && Number.isInteger(quantity) && quantity >= 1 && quantity <= quantityLimit) {
+          quantities.set(id, quantity);
+        }
+      }
+    } catch {
+      return quantities;
+    }
+    return quantities;
+  };
+
+  const readStorage = () => {
+    try {
+      return parse(localStorage.getItem(storageKey));
+    } catch {
+      return null;
+    }
+  };
+
+  let quantities = readStorage() ?? new Map();
+  const contents = () => Array.from(quantities, ([id, quantity]) => ({
+    ...catalog.get(id),
+    quantity,
+  }));
+
+  function update(edit) {
+    if (persistenceAvailable) quantities = readStorage() ?? quantities;
+    const changed = edit(quantities);
+    if (changed === false) return false;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(Array.from(quantities)));
+    } catch {
+      persistenceAvailable = false;
+    }
+    onChange(contents());
+    return true;
+  }
+
+  let persistenceAvailable = readStorage() !== null;
+  window.addEventListener("storage", (event) => {
+    if (persistenceAvailable && event.storageArea === localStorage && (event.key === storageKey || event.key === null)) {
+      quantities = readStorage() ?? quantities;
+      onChange(contents());
+    }
+  });
+
+  return {
+    contents,
+    change(id, delta) {
+      return update((current) => {
+        const quantity = current.get(id) ?? 0;
+        const next = quantity + delta;
+        if (!catalog.has(id) || next > quantityLimit || next < 0) return false;
+        if (next === 0) current.delete(id);
+        else current.set(id, next);
+        return true;
+      });
+    },
+    removeOrdered(items) {
+      update((current) => {
+        for (const { id, quantity } of items) {
+          const remaining = (current.get(id) ?? 0) - quantity;
+          if (remaining > 0) current.set(id, remaining);
+          else current.delete(id);
+        }
+      });
+    },
+  };
+}
+
+export function requestId() {
+  return crypto.randomUUID();
+}
+
+export async function submit(route, payload, id) {
+  const response = await fetch(new URL(route, window.location.origin), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...payload, requestId: id }),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result) {
+    throw new Error(result?.message ?? "Layanan belum tersedia. Silakan coba lagi.");
+  }
+  return result;
 }
