@@ -18,7 +18,7 @@
 MR-Coffee/
 ├── .github/workflows/pages.yml             # GitHub Pages publishing
 ├── CSS/style.css                           # Website styles
-├── HTML/                                   # Home, Menu, Rewards & About pages
+├── HTML/                                   # Home, Menu, Promo & About pages
 ├── img/
 │   ├── mr-coffee-icon.png                  # Browser tab icon
 │   └── webp/                               # Hero, menu, promo & founder images
