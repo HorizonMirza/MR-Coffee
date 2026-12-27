@@ -1,21 +1,43 @@
 # MR Coffee
 
-Website CoffeeShop
+**Live:** [horizonmirza.github.io/MR-Coffee](https://horizonmirza.github.io/MR-Coffee/)
 
-![Tampilan beranda MR Coffee](img/preview-beranda.jpg)
+![MR Coffee homepage](documentation/screenshots/homepage.jpg)
 
-**Stack** · HTML, CSS, JavaScript, Python, dan SQLite.
+The live website is a preview. Checkout and the contact form work when the app runs [locally or with Docker](documentation/DEPLOYMENT.md).
 
-## Jalankan lokal
+## Tech Stack
 
-Butuh Python 3.12 atau lebih baru.
+| Layer | Tools |
+|---|---|
+| **Frontend** | HTML, CSS, JavaScript |
+| **Backend** | Python 3.12 standard library, SQLite |
+| **Design** | Figma |
+| **Deployment** | GitHub Pages (Website) & Docker (Full App) |
 
-```sh
-git clone https://github.com/HorizonMirza/MR-Coffee.git
-cd MR-Coffee
-python server.py
+## Project Structure
+
+```text
+MR-Coffee/
+├── .github/workflows/                      # GitHub Pages & Docker package publishing
+├── CSS/style.css                           # Website styles
+├── HTML/                                   # Home, Menu, Rewards & About pages
+├── img/
+│   ├── mr-coffee-icon.png                  # Browser tab icon
+│   └── webp/                               # Hero, menu, promo & founder images
+├── js/
+│   ├── app.js                              # Cart storage & form requests
+│   ├── catalog.json                        # Menu items & prices
+│   └── script.js                           # Page interactions
+├── documentation/
+│   ├── screenshots/                        # Image shown in this README
+│   ├── DEPLOYMENT.md                       # Local, Docker & GitHub Pages guide
+│   ├── Dokumen HCI Mirza 2802394153.docx   # HCI project document (Bahasa Indonesia)
+│   └── figma.fig                           # Figma design file
+├── server.py                               # Local server, orders & contact messages
+├── Dockerfile                              # Container image
+├── LICENSE                                 # Copyright & terms of use
+└── README.md                               # Project overview
 ```
 
-Buka [localhost:8080](http://127.0.0.1:8080/). Checkout dan formulir kontak tersedia di versi lokal. Data tersimpan di SQLite.
-
-Untuk Docker, gunakan `docker run --rm -p 127.0.0.1:8080:8080 -v mr-coffee-data:/app/data ghcr.io/horizonmirza/mr-coffee:1.0.0`.
+© Muhammad Mirza Wirya. [All rights reserved](LICENSE).
