@@ -46,17 +46,13 @@ def clean_text(payload, name, label, limit, required=True):
     return value
 
 
-def prepare_submission(kind, payload, reference):
+def prepare_submission(payload, reference):
     customer = {
         "name": clean_text(payload, "name", "Nama", 100),
         "email": clean_text(payload, "email", "Email", 160),
     }
     if not EMAIL.fullmatch(customer["email"]):
         raise InvalidSubmission("Masukkan alamat email yang valid.")
-    if kind == "contact":
-        customer["message"] = clean_text(payload, "message", "Pesan", 1000)
-        return customer, {"reference": f"MSG-{reference[:8].upper()}"}
-
     customer["note"] = clean_text(payload, "note", "Catatan", 300, required=False)
     lines = payload.get("items")
     if not isinstance(lines, list) or not 1 <= len(lines) <= len(CATALOG):
@@ -123,7 +119,7 @@ class CoffeeHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        routes = {"/api/orders": "order", "/api/contact": "contact"}
+        routes = {"/api/orders": "order"}
         kind = routes.get(urlsplit(self.path).path)
         if kind is None:
             self.respond_json(HTTPStatus.NOT_FOUND, {"message": "Halaman tidak ditemukan."})
@@ -139,7 +135,7 @@ class CoffeeHandler(SimpleHTTPRequestHandler):
             if not isinstance(payload, dict):
                 raise InvalidSubmission("Data permintaan tidak valid.")
             reference = UUID(str(payload.get("requestId", ""))).hex
-            request, response = prepare_submission(kind, payload, reference)
+            request, response = prepare_submission(payload, reference)
         except (UnicodeError, ValueError) as error:
             message = str(error) if isinstance(error, InvalidSubmission) else "Data permintaan tidak valid."
             self.respond_json(HTTPStatus.BAD_REQUEST, {"message": message})

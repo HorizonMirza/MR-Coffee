@@ -38,7 +38,7 @@ button { cursor: pointer; }
 button:disabled { cursor: default; opacity: .72; }
 :focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 4px; }
 [hidden] { display: none !important; }
-.static-preview-note, [data-static-preview] .contact-form { display: none; }
+.static-preview-note { display: none; }
 [data-static-preview] .static-preview-note { display: block; }
 .shell { width: min(86%, 79rem); margin-inline: auto; }
 .section { padding-block: clamp(3rem, 6.5vw, 6rem); }
@@ -260,9 +260,10 @@ button:disabled { cursor: default; opacity: .72; }
   background: var(--panel);
 }
 .contact-grid .opening-hours { margin-top: 1.3rem; }
-.contact-form, .checkout-form { display: grid; gap: .8rem; }
-.contact-form label, .checkout-form label { display: grid; gap: .28rem; font-weight: 600; font-size: .92rem; }
-.contact-form input, .contact-form textarea, .checkout-form input, .checkout-form textarea {
+.contact-map { display: block; width: 100%; height: 22rem; border: 0; }
+.checkout-form { display: grid; gap: .8rem; }
+.checkout-form label { display: grid; gap: .28rem; font-weight: 600; font-size: .92rem; }
+.checkout-form input, .checkout-form textarea {
   width: 100%;
   padding: .58rem .7rem;
   min-height: 2.75rem;
@@ -275,7 +276,6 @@ textarea { resize: vertical; }
 .form-feedback { color: #a5d5aa; font-size: .93rem; overflow-wrap: anywhere; }
 .form-feedback:empty { display: none; }
 .form-feedback.is-error { color: #ffb5a8; }
-.contact-grid .form-feedback { margin-top: 0; }
 .checkout-form input, .checkout-form textarea {
   border-color: var(--cart-line);
   background: var(--cart-bg);

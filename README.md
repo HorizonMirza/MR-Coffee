@@ -4,7 +4,7 @@
 
 ![MR Coffee homepage](documentation/screenshots/homepage.jpg)
 
-The live website is a preview. Checkout and the contact form work when the app runs [locally or with Docker](documentation/DEPLOYMENT.md).
+The live website is a preview. Checkout works when the app runs [locally or with Docker](documentation/DEPLOYMENT.md).
 
 ## Tech Stack
 
@@ -34,7 +34,7 @@ MR-Coffee/
 │   ├── DEPLOYMENT.md                       # Local, Docker & GitHub Pages guide
 │   ├── Dokumen HCI Mirza 2802394153.docx   # HCI project document (Bahasa Indonesia)
 │   └── figma.fig                           # Figma design file
-├── server.py                               # Local server, orders & contact messages
+├── server.py                               # Local server & order storage
 ├── Dockerfile                              # Container image
 ├── LICENSE                                 # Copyright & terms of use
 └── README.md                               # Project overview

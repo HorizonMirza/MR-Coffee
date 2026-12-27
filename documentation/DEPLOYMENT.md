@@ -10,7 +10,7 @@ cd MR-Coffee
 python server.py
 ```
 
-Open [localhost:8080](http://127.0.0.1:8080/). Orders and contact messages are saved in `data/mr-coffee.sqlite3`.
+Open [localhost:8080](http://127.0.0.1:8080/). Orders are saved in `data/mr-coffee.sqlite3`.
 
 ## Docker
 
@@ -22,4 +22,4 @@ Publishing a GitHub release builds, tests, and publishes a new image through `.g
 
 ## GitHub Pages
 
-Every push to `main` publishes the website through `.github/workflows/pages.yml`. GitHub Pages cannot run `server.py`, so checkout and the contact form are hidden there.
+Every push to `main` publishes the website through `.github/workflows/pages.yml`. GitHub Pages cannot run `server.py`, so checkout is hidden there.

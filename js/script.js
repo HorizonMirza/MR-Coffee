@@ -74,12 +74,6 @@ function submissionHandler(form, route, payloadFor, onSuccess, onPending = () =>
 }
 
 const staticPreview = document.body.hasAttribute("data-static-preview");
-const contact = document.querySelector("[data-contact]");
-if (contact && !staticPreview) {
-  submissionHandler(contact, "/api/contact", (fields) => fields, ({ reference }) => {
-    setFeedback(contact.querySelector(".form-feedback"), "Pesan tercatat. Nomor referensi " + reference + ".");
-  });
-}
 
 const toast = document.querySelector(".toast");
 let toastTimer;
