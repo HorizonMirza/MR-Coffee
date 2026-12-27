@@ -1,4 +1,4 @@
-[
+const products = [
   {"id":1,"name":"Espresso","category":"Kopi","price":25000,"description":"Kopi pekat dalam satu shot."},
   {"id":2,"name":"Frappe","category":"Nonkopi","price":40000,"description":"Minuman dingin dengan tekstur lembut."},
   {"id":3,"name":"Brewed","category":"Kopi","price":30000,"description":"Kopi seduh dengan karakter biji yang terasa jelas."},
@@ -11,4 +11,4 @@
   {"id":10,"name":"Macchiato","category":"Kopi","price":30000,"description":"Espresso dengan sentuhan busa susu."},
   {"id":11,"name":"Fresh Milk","category":"Nonkopi","price":10000,"description":"Susu dengan rasa ringan dan lembut."},
   {"id":12,"name":"Cocktail","category":"Nonkopi","price":70000,"description":"Minuman racikan MR Coffee."}
-]
+];

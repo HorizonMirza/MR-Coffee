@@ -24,11 +24,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Prepare storefront
         run: |
-          mkdir -p site/img
-          cp -R CSS HTML js site/
-          cp -R img/webp site/img/
-          cp img/mr-coffee-icon.png site/img/
-          sed -i 's/<body>/<body data-static-preview>/' site/HTML/*.html
+          mkdir site
+          cp -R CSS HTML img js site/
           cat > site/index.html <<'HTML'
           <!doctype html>
           <html lang="id">

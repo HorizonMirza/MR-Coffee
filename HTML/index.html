@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jelajahi menu MR Coffee, lihat Rewards, dan buat pesanan untuk diambil di kedai.">
+  <meta name="description" content="Jelajahi menu MR Coffee, lihat Rewards, dan temukan lokasi kedai.">
   <title>MR Coffee | Kopi enak, setiap hari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="64x64" href="../img/mr-coffee-icon.png">
   <link rel="stylesheet" href="../CSS/style.css">
-  <script type="module" src="../js/script.js"></script>
+  <script defer src="../js/catalog.js"></script>
+  <script defer src="../js/app.js"></script>
+  <script defer src="../js/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -22,7 +24,7 @@
           <a href="menu.html">Menu</a>
           <a href="rewards.html">Rewards</a>
           <a href="aboutus.html">Tentang</a>
-          <a href="index.html#contact">Kontak</a>
+          <a href="index.html#lokasi">Lokasi</a>
       </nav>
       <div class="nav-actions">
         <a class="icon-button" href="menu.html#menu-search" aria-label="Cari menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></a>
@@ -81,14 +83,10 @@
       </div>
     </section>
 
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="shell contact-grid">
-        <div>
-          <h2 id="contact-title">Kontak</h2>
-          <p class="opening-hours"><strong>Jam buka</strong><br>Senin–Minggu · 08.00–22.00</p>
-        </div>
-        <iframe class="contact-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.758279993525!2d110.4033325735693!3d-7.153922370181587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7087ecb33fc6f3%3A0x65fc6d5ece240090!2sMINAT%20KOPI!5e0!3m2!1sid!2sid!4v1742142123231!5m2!1sid!2sid" title="Peta lokasi MINAT KOPI" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
+    <section class="section shell location" id="lokasi" aria-labelledby="location-title">
+      <h2 id="location-title"><span class="heading-accent">Lokasi</span> Kami</h2>
+      <p>Senin–Minggu | 08.00–22.00</p>
+      <iframe class="location-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3958.758279993525!2d110.4033325735693!3d-7.153922370181587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7087ecb33fc6f3%3A0x65fc6d5ece240090!2sMINAT%20KOPI!5e0!3m2!1sid!2sid!4v1742142123231!5m2!1sid!2sid" title="Peta lokasi MINAT KOPI" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </section>
   </main>
   <footer class="site-footer">
@@ -99,7 +97,7 @@
           <a href="menu.html">Menu</a>
           <a href="rewards.html">Rewards</a>
           <a href="aboutus.html">Tentang</a>
-          <a href="index.html#contact">Kontak</a>
+          <a href="index.html#lokasi">Lokasi</a>
       </nav>
       <p>© 2025 MR Coffee · Muhammad Mirza</p>
     </div>

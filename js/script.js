@@ -1,5 +1,3 @@
-import { createCart, loadCatalog, quantityLimit, requestId, rupiah, submit } from "./app.js";
-
 document.documentElement.classList.add("has-js");
 
 const navToggle = document.querySelector(".nav-toggle");
@@ -30,50 +28,6 @@ function focusSearch() {
 }
 window.addEventListener("hashchange", focusSearch);
 focusSearch();
-
-function setFeedback(element, message, error = false) {
-  element.textContent = message;
-  element.classList.toggle("is-error", error);
-}
-
-function submissionHandler(form, route, payloadFor, onSuccess, onPending = () => {}) {
-  const button = form.querySelector("button[type='submit']");
-  const feedback = form.querySelector(".form-feedback");
-  let pending = false;
-  let previousPayload = "";
-  let id;
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (pending) return;
-    const payload = payloadFor(Object.fromEntries(new FormData(form)));
-    if (!payload) return;
-    const serialized = JSON.stringify(payload);
-    if (previousPayload !== serialized) {
-      id = requestId();
-      previousPayload = serialized;
-    }
-    pending = true;
-    button.disabled = true;
-    onPending(true);
-    setFeedback(feedback, "Sedang menyimpan…");
-    try {
-      const result = await submit(route, payload, id);
-      previousPayload = "";
-      setFeedback(feedback, "");
-      form.reset();
-      onSuccess(result, payload);
-    } catch (error) {
-      setFeedback(feedback, error instanceof TypeError ? "Koneksi terputus. Coba lagi." : error.message, true);
-    } finally {
-      pending = false;
-      button.disabled = false;
-      onPending(false);
-    }
-  });
-}
-
-const staticPreview = document.body.hasAttribute("data-static-preview");
 
 const toast = document.querySelector(".toast");
 let toastTimer;
@@ -163,28 +117,14 @@ function setupCart(products) {
       <button class="icon-button cart-close" type="button" aria-label="Tutup keranjang" autofocus>×</button>
     </header>
     <div class="cart-body">
-      <p class="cart-receipt" role="status" hidden tabindex="-1"></p>
       <p class="empty-state cart-empty">Keranjangmu masih kosong. Pilih minuman atau camilan dari menu.</p>
       <ul class="cart-list" aria-label="Isi keranjang"></ul>
       <p class="cart-total" hidden><span>Total pesanan</span><strong></strong></p>
-      <p class="static-preview-note">Checkout tersedia saat MR Coffee dijalankan secara lokal.</p>
-      <form class="checkout-form" method="post" hidden>
-        <h3>Ambil di kedai</h3>
-        <p class="checkout-explainer">Pesanan dicatat di situs ini. Simpan nomor referensi untuk pengambilan.</p>
-        <label>Nama <input name="name" autocomplete="name" required maxlength="100"></label>
-        <label>Email <input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-        <label>Catatan (opsional) <textarea name="note" rows="2" maxlength="300"></textarea></label>
-        <button class="button" type="submit">Buat pesanan</button>
-        <p class="form-feedback" role="status"></p>
-      </form>
     </div>`;
   const closeButton = dialog.querySelector(".cart-close");
   const list = dialog.querySelector(".cart-list");
   const empty = dialog.querySelector(".cart-empty");
   const total = dialog.querySelector(".cart-total");
-  const checkout = dialog.querySelector(".checkout-form");
-  const receipt = dialog.querySelector(".cart-receipt");
-  let pending = false;
 
   function line(product) {
     const row = document.createElement("li");
@@ -199,8 +139,7 @@ function setupCart(products) {
     const [remove, add] = row.querySelectorAll("button");
     remove.setAttribute("aria-label", "Kurangi " + product.name);
     add.setAttribute("aria-label", "Tambah " + product.name + " di keranjang");
-    remove.disabled = pending;
-    add.disabled = pending || product.quantity >= quantityLimit;
+    add.disabled = product.quantity >= quantityLimit;
     return row;
   }
 
@@ -214,8 +153,7 @@ function setupCart(products) {
     trigger.setAttribute("aria-label", quantity ? "Buka keranjang, " + quantity + " item" : "Buka keranjang");
     total.querySelector("strong").textContent = rupiah(items.reduce((sum, item) => sum + item.price * item.quantity, 0));
     total.hidden = items.length === 0;
-    empty.hidden = items.length > 0 || !receipt.hidden;
-    checkout.hidden = staticPreview || items.length === 0;
+    empty.hidden = items.length > 0;
     list.replaceChildren(...items.map(line));
     if (focusedId) {
       const row = list.querySelector('[data-id="' + focusedId + '"]');
@@ -238,40 +176,12 @@ function setupCart(products) {
   dialog.addEventListener("close", () => trigger.focus());
   list.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-change]");
-    if (!button || pending) return;
+    if (!button) return;
     const id = Number(button.closest(".cart-line").dataset.id);
     cart.change(id, Number(button.dataset.change));
   });
 
-  if (staticPreview) return cart;
-
-  submissionHandler(checkout, "/api/orders", (fields) => {
-    const items = cart.contents().map(({ id, quantity }) => ({ id, quantity })).sort((a, b) => a.id - b.id);
-    return items.length ? { ...fields, items } : null;
-  }, ({ reference, total: savedTotal }, { items }) => {
-    receipt.textContent = "Pesanan " + reference + " tercatat. Total " + rupiah(savedTotal) + ".";
-    receipt.hidden = false;
-    cart.removeOrdered(items);
-    if (dialog.open) receipt.focus();
-    else announce(receipt.textContent);
-  }, (value) => {
-    pending = value;
-    const details = checkout.querySelectorAll("input, textarea");
-    details.forEach((field) => { field.readOnly = value; });
-    render(cart.contents());
-  });
   return cart;
 }
 
-const cartTrigger = document.querySelector("[data-cart-open]");
-cartTrigger.disabled = true;
-try {
-  const products = await loadCatalog();
-  const cart = setupCart(products);
-  setupProducts(products, cart);
-  cartTrigger.disabled = false;
-} catch (error) {
-  const message = document.querySelector("[data-catalog-message]");
-  if (message) message.textContent = "Menu gagal dimuat. Muat ulang halaman untuk mencoba lagi.";
-  console.error(error);
-}
+setupProducts(products, setupCart(products));
