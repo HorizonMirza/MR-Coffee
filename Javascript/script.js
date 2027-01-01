@@ -42,7 +42,7 @@ function announce(message) {
 
 function productImage(product) {
   const photo = document.createElement("img");
-  const base = "../img/webp/menu" + product.id;
+  const base = "../Image/webp/menu" + product.id;
   photo.className = "product-photo";
   photo.src = base + "-320.webp";
   photo.srcset = base + "-320.webp 320w, " + base + "-640.webp 640w";
@@ -131,7 +131,7 @@ function setupCart(products) {
     row.className = "cart-line";
     row.innerHTML = '<img width="54" height="54" alt=""><div><h3></h3><p></p><div class="cart-line-footer"><div class="stepper"><button type="button" data-change="-1">−</button><span></span><button type="button" data-change="1">+</button></div><strong></strong></div></div>';
     row.dataset.id = product.id;
-    row.querySelector("img").src = "../img/webp/menu" + product.id + "-320.webp";
+    row.querySelector("img").src = "../Image/webp/menu" + product.id + "-320.webp";
     row.querySelector("h3").textContent = product.name;
     row.querySelector("p").textContent = rupiah(product.price) + " per item";
     row.querySelector(".stepper span").textContent = product.quantity;

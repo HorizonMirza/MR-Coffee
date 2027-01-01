@@ -25,7 +25,7 @@ jobs:
       - name: Prepare storefront
         run: |
           mkdir site
-          cp -R CSS HTML img js site/
+          cp -R CSS HTML Image Javascript site/
           cat > site/index.html <<'HTML'
           <!doctype html>
           <html lang="id">

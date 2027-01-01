@@ -2,7 +2,7 @@
 
 **Live:** [horizonmirza.github.io/MR-Coffee](https://horizonmirza.github.io/MR-Coffee/)
 
-![MR Coffee homepage](documentation/screenshots/homepage.jpg)
+![MR Coffee homepage](Documentation/screenshots/homepage.jpg)
 
 ## Tech Stack
 
@@ -19,14 +19,14 @@ MR-Coffee/
 ├── .github/workflows/pages.yml             # GitHub Pages publishing
 ├── CSS/style.css                           # Website styles
 ├── HTML/                                   # Home, Menu, Promo & About pages
-├── img/
+├── Image/
 │   ├── mr-coffee-icon.png                  # Browser tab icon
 │   └── webp/                               # Hero, menu, promo & founder images
-├── js/
+├── Javascript/
 │   ├── app.js                              # Shopping cart
 │   ├── catalog.js                          # Menu items & prices
 │   └── script.js                           # Page interactions
-├── documentation/
+├── Documentation/
 │   ├── screenshots/                        # Image shown in this README
 │   ├── Dokumen HCI Mirza 2802394153.docx   # HCI project document (Bahasa Indonesia)
 │   └── figma.fig                           # Figma design file
